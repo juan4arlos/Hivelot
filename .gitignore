@@ -1,0 +1,23 @@
+# Arquivos compilados do Java
+*.class
+
+# Pastas de IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+
+# Pastas de build
+out/
+bin/
+target/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
