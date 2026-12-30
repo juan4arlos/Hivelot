@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -7,7 +8,7 @@ public class Main {
         Scanner teclado = new Scanner(System.in);
         ArrayList<Lote> lotes = new ArrayList<>();
         int proximoId = 1;
-        int opcao;
+        int opcao = -1;
 
         do {
             System.out.println();
@@ -18,7 +19,15 @@ public class Main {
             System.out.println("4 - Remover lote");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
-            opcao = teclado.nextInt();
+
+            try {
+                opcao = teclado.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Digite apenas números.");
+                teclado.nextLine();
+                opcao = -1;
+                continue;
+            }
 
             switch (opcao) {
                 case 1:
@@ -36,17 +45,26 @@ public class Main {
 
                     } while (!tipo.equalsIgnoreCase("Mel") && !tipo.equalsIgnoreCase("Chia"));
 
-                    int quantidade;
+                    int quantidade = 0;
+                    boolean valido = false;
 
-                    do {
+                    while (!valido) {
                         System.out.print("Quantidade (em Kg): ");
-                        quantidade = teclado.nextInt();
 
-                        if (quantidade <= 0) {
-                            System.out.println("Quantidade inválida. Digite um número maior que zero.");
+                        try {
+                            quantidade = teclado.nextInt();
+
+                            if (quantidade > 0) {
+                                valido = true;
+                            } else {
+                                System.out.println("Quantidade inválida. Digite um número maior que zero.");
+                            }
+
+                        } catch (InputMismatchException e) {
+                            System.out.println("Digite apenas números.");
+                            teclado.nextLine();
                         }
-
-                    } while (quantidade <= 0);
+                    }
 
                     Lote lote = new Lote(proximoId, tipo, quantidade);
                     proximoId++;
@@ -83,8 +101,20 @@ public class Main {
                     if (lotes.isEmpty()) {
                         System.out.println("Nenhum lote para remover.");
                     } else {
-                        System.out.print("Digite o id do lote que deseja remover: ");
-                        int idBusca = teclado.nextInt();
+                        int idBusca = 0;
+                        boolean idValido = false;
+
+                        while (!idValido) {
+                            System.out.print("Digite o id do lote que deseja remover: ");
+
+                            try {
+                                idBusca = teclado.nextInt();
+                                idValido = true;
+                            } catch (InputMismatchException e) {
+                                System.out.println("Digite apenas números.");
+                                teclado.nextLine();
+                            }
+                        }
 
                         boolean encontrado = false;
 
