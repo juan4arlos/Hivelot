@@ -11,7 +11,7 @@
 nbproject/
 
 # Pastas de build
-out/
+.out/
 bin/
 target/
 
